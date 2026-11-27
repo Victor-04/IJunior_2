@@ -7,10 +7,10 @@ namespace main_1
     {
         readonly Random random = new Random();
 
-        private const int BorderQueueCountMin = 5;
-        private const int BorderQueueCountMax = 10;
+        private const int MinBorderQueueCount = 5;
+        private const int MaxBorderQueueCount = 10;
 
-        private const int BorderValueMin = 1;
+        private const int MinBorderValue = 1;
         private const int BorderValueMax = 100;
 
         private int DayProgress = 1;
@@ -27,7 +27,7 @@ namespace main_1
             // после чего затирает консоль и по новой выводит всю информацию, только уже со следующим клиентом
 
             Console.Clear();
-            PressKeyCheck("Press Enter to start game", ConsoleKey.Enter);
+            CheckPressKey("Press Enter to start game", ConsoleKey.Enter);
             bool exit = false;
 
             while (exit == true)
@@ -36,7 +36,7 @@ namespace main_1
 
                 ShowEndDayMenu();
                 Console.WriteLine("Enter command: ");
-                exit = PressKeyCheck("Press `Enter` to start the next day or `Escape` to exit.", ConsoleKey.Escape, ConsoleKey.Enter);
+                exit = CheckPressKey("Press `Enter` to start the next day or `Escape` to exit.", ConsoleKey.Escape, ConsoleKey.Enter);
                 if (exit == false)
                 {
                     DayProgress++;
@@ -53,14 +53,14 @@ namespace main_1
             Queue<int> queue = new Queue<int>();
             FillQueue(ref queue);
 
-            LoadingAnimation();
+            ShowLoadingAnimation();
 
             while (queue.Count > 0)
             {
                 PrintHeaderInfo();
                 Console.WriteLine($"Clients in queue: {queue.Count}\n");
 
-                PressKeyCheck("\nPress `Spacebar` key to serve the client...", ConsoleKey.Spacebar);
+                CheckPressKey("\nPress `Spacebar` key to serve the client...", ConsoleKey.Spacebar);
 
                 Console.Clear();
                 PrintHeaderInfo();
@@ -77,23 +77,23 @@ namespace main_1
             }
         }
 
-        private void PressKeyCheck(string message, ConsoleKey targetKey)
+        private void CheckPressKey(string message, ConsoleKey targetKey)
         {
             Console.WriteLine(message);
             var key = Console.ReadKey();
             if (key.Key != targetKey)
             {
-                PressKeyCheck("Invalid key pressed. Please try again.", targetKey);
+                CheckPressKey("Invalid key pressed. Please try again.", targetKey);
             }
         }
 
-        private bool PressKeyCheck(string message, ConsoleKey targetKey, ConsoleKey otherKey)
+        private bool CheckPressKey(string message, ConsoleKey targetKey, ConsoleKey otherKey)
         {
             Console.WriteLine(message);
             var key = Console.ReadKey();
             if ((key.Key == targetKey || key.Key == otherKey) == false)
             {
-                PressKeyCheck("Invalid key pressed. Please try again.", targetKey, otherKey);
+                CheckPressKey("Invalid key pressed. Please try again.", targetKey, otherKey);
             }
 
             if (key.Key == targetKey)
@@ -106,15 +106,15 @@ namespace main_1
 
         private void FillQueue(ref Queue<int> queue)
         {
-            int count = random.Next(BorderQueueCountMin, BorderQueueCountMax + 1);
+            int count = random.Next(MinBorderQueueCount, MaxBorderQueueCount + 1);
 
             for (int i = 0; i < count; i++)
             {
-                queue.Enqueue(random.Next(BorderValueMin, BorderValueMax + 1));
+                queue.Enqueue(random.Next(MinBorderValue, BorderValueMax + 1));
             }
         }
 
-        private void LoadingAnimation()
+        private void ShowLoadingAnimation()
         {
             PrintHeaderInfo();
             Console.WriteLine($"\nDay {DayProgress} is starting...");
