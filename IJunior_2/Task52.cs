@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.Design;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
+﻿
 namespace main_1
 {
     public class Task52 : ITask
