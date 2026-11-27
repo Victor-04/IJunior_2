@@ -30,14 +30,14 @@ namespace main_1
             PressKeyCheck("Press Enter to start game", ConsoleKey.Enter);
             bool exit = false;
 
-            while (!exit)
+            while (exit == true)
             {
                 StartDay();
 
                 ShowEndDayMenu();
                 Console.WriteLine("Enter command: ");
                 exit = PressKeyCheck("Press `Enter` to start the next day or `Escape` to exit.", ConsoleKey.Escape, ConsoleKey.Enter);
-                if (!exit)
+                if (exit == false)
                 {
                     DayProgress++;
                 }
@@ -91,7 +91,7 @@ namespace main_1
         {
             Console.WriteLine(message);
             var key = Console.ReadKey();
-            if (!(key.Key == targetKey || key.Key == otherKey))
+            if ((key.Key == targetKey || key.Key == otherKey) == false)
             {
                 PressKeyCheck("Invalid key pressed. Please try again.", targetKey, otherKey);
             }
