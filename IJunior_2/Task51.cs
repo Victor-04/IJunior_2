@@ -6,11 +6,11 @@ namespace main_1
     public class Task51 : ITask
     {
 
-        const string Comand1 = "add";
-        const string Comand2 = "remove";
-        const string Comand3 = "decode";
-        const string Comand4 = "show";
-        const string Comand5 = "exit";
+        const string ComandAdd = "add";
+        const string ComandRemove = "remove";
+        const string ComandDecode = "decode";
+        const string ComandShow = "show";
+        const string ComandExit = "exit";
         public void Run()
         {
             // Создать программу, которая принимает от пользователя слово и выводит его значение.
@@ -28,7 +28,7 @@ namespace main_1
             bool exit = false;
             string command = "";
 
-            while (!exit)
+            while (exit == false)
             {
                 Console.Clear();
                 ShowMenu();
@@ -40,19 +40,19 @@ namespace main_1
 
                 switch (command)
                 {
-                    case Comand1:
+                    case ComandAdd:
                         AddWord(ref dictionary);
                         break;
-                    case Comand2:
+                    case ComandRemove:
                         RemoveWord(ref dictionary);
                         break;
-                    case Comand3:
+                    case ComandDecode:
                         DecodeWord(dictionary);
                         break;
-                    case Comand4:
+                    case ComandShow:
                         ShowDictionary(dictionary);
                         break;
-                    case Comand5:
+                    case ComandExit:
                         exit = true;
                         break;
                     default:
@@ -129,11 +129,11 @@ namespace main_1
         private void ShowMenu()
         {
             Console.WriteLine("Available commands:");
-            Console.WriteLine($"{Comand1} - Add a new word");
-            Console.WriteLine($"{Comand2} - Remove a word");
-            Console.WriteLine($"{Comand3} - Decode a word");
-            Console.WriteLine($"{Comand4} - Show the dictionary");
-            Console.WriteLine($"{Comand5} - Exit the program");
+            Console.WriteLine($"{ComandAdd} - Add a new word");
+            Console.WriteLine($"{ComandRemove} - Remove a word");
+            Console.WriteLine($"{ComandDecode} - Decode a word");
+            Console.WriteLine($"{ComandShow} - Show the dictionary");
+            Console.WriteLine($"{ComandExit} - Exit the program");
         }
 
         private void ClearConsole()
