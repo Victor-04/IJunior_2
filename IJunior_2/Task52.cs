@@ -26,16 +26,16 @@ namespace main_1
 
             Console.Clear();
             CheckPressKey("Press Enter to start game", ConsoleKey.Enter);
-            bool exit = false;
+            bool isActive = true;
 
-            while (exit == true)
+            while (isActive == true)
             {
                 StartDay();
 
                 ShowEndDayMenu();
                 Console.WriteLine("Enter command: ");
-                exit = CheckPressKey("Press `Enter` to start the next day or `Escape` to exit.", ConsoleKey.Escape, ConsoleKey.Enter);
-                if (exit == false)
+                isActive = CheckPressKey("Press `Enter` to start the next day or `Escape` to exit.", ConsoleKey.Enter, ConsoleKey.Escape);
+                if (isActive == true)
                 {
                     DayProgress++;
                 }
