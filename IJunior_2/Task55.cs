@@ -15,8 +15,8 @@ namespace main_1
 
         public void Run()
         {
-            var array1 = new[] { "1", "2", "1" };
-            var array2 = new[] { "3", "2" };
+            string[] array1 = { "1", "2", "1" };
+            string[] array2 = { "3", "2" };
 
             var result = new SortedSet<string>(array1);
             string resultLine = "";
